@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Currency Exchange App</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <h1>💱 Currency Exchange Simulator</h1>
+    <button @click="toggleTheme">Toggle Theme</button>
+  </header>
+
+  <!-- Exchange Rates -->
+  <section class="card">
+    <h2>Live Exchange Rates</h2>
+    <table>
+      <tr>
+        <th>Currency</th>
+        <th>Rate (Base USD)</th>
+      </tr>
+      <tr v-for="(rate, currency) in rates" :key="currency">
+        <td>{{ currency }}</td>
+        <td>{{ rate }}</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Converter -->
+  <section class="card">
+    <h2>Convert Currency</h2>
+
+    <input v-model.number="amount" type="number" placeholder="Enter amount">
+
+    <select v-model="from">
+      <option v-for="c in currencies" :value="c">{{ c }}</option>
+    </select>
+
+    <select v-model="to">
+      <option v-for="c in currencies" :value="c">{{ c }}</option>
+    </select>
+
+    <button @click="convert">Convert</button>
+
+    <p v-if="result">
+      Fee: {{ fee.toFixed(2) }} <br>
+      Final Amount: {{ result.toFixed(2) }}
+    </p>
+
+    <p v-if="fee > 1.5" class="alert">⚠ High Fee Applied!</p>
+  </section>
+
+  <!-- Buttons -->
+  <section class="card">
+    <button @click="fluctuate">📊 Market Fluctuation</button>
+    <button @click="reset">🔄 Reset Portfolio</button>
+  </section>
+
+  <!-- History -->
+  <section class="card">
+    <h2>Transaction History</h2>
+
+    <ul>
+      <li v-for="t in history">
+        {{ t.time }} | {{ t.from }} → {{ t.to }} |
+        {{ t.amount }} → {{ t.result.toFixed(2) }}
+      </li>
+    </ul>
+
+    <h3>Profit/Loss: {{ profit.toFixed(2) }}</h3>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
